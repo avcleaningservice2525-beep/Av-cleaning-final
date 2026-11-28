@@ -24,14 +24,23 @@ footer{background:#0b2639;color:#d9e6ed;padding:30px 0;text-align:center;font-si
 @media(max-width:900px){.navlinks{gap:15px}.hero-grid{gap:30px}.hero-photo img{height:380px}.services-grid{grid-template-columns:repeat(2,1fr)}.why-grid{gap:30px}}
 @media(max-width:700px){.top .container{justify-content:center}.top .hide-mobile{display:none}.nav{height:76px}.logo img{width:50px;height:50px}.logo b{font-size:21px}.navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;padding:20px 5%;box-shadow:0 12px 20px #0001;flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.nav>.btn{display:none}.hamb{display:block}.hero{padding:45px 0}.hero-grid,.why-grid,.contact-grid{grid-template-columns:1fr}.hero-photo img{height:300px}.photo-label{left:12px}.services-grid,.prices,.extras,.steps{grid-template-columns:1fr}.why-points{grid-template-columns:1fr 1fr}.contact-copy h2{font-size:33px}section{padding:62px 0}}
 @media(max-width:480px){.hero h1{font-size:42px}.hero p{font-size:16px}.why-points{grid-template-columns:1fr}.form{grid-template-columns:1fr;padding:20px}.form h3,.form textarea,.form .wide,.form button{grid-column:1}.trustline{gap:10px}}
+
+.quote-tool{background:#fff;border:1px solid var(--line);box-shadow:0 16px 42px #102f4610;padding:30px;max-width:980px;margin:auto}
+.quote-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:28px}
+.quote-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.qfield{display:flex;flex-direction:column;gap:6px}.qfield label{font-size:13px;font-weight:800;color:var(--navy)}
+.qfield select,.qfield input{width:100%;padding:13px;border:1px solid #d9e2e7;border-radius:4px;font:15px "DM Sans";background:white}
+.qwide{grid-column:1/-1}.qchecks{display:grid;grid-template-columns:1fr 1fr;gap:10px}.qcheck{display:flex;align-items:center;gap:9px;padding:10px;border:1px solid var(--line);font-size:13px;font-weight:600}.qcheck input{width:17px;height:17px;accent-color:var(--green)}
+.qsummary{background:var(--navy);color:#fff;padding:25px;display:flex;flex-direction:column;justify-content:space-between;min-height:100%}.qsummary .small{color:#c9d9e3;font-size:13px}.qtotal{font:800 43px Manrope;color:#b8e77e;margin:5px 0}.qline{display:flex;justify-content:space-between;gap:15px;padding:8px 0;border-bottom:1px solid #ffffff25;font-size:13px}.qnote{font-size:11px;color:#d1dee5;margin:15px 0 20px}.qsummary .btn{width:100%;background:var(--green)}
+@media(max-width:700px){.quote-layout{grid-template-columns:1fr}.quote-tool{padding:18px}.quote-fields{grid-template-columns:1fr}.qwide{grid-column:1}.qchecks{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="top"><div class="container"><span>Professional cleaning services across Adelaide, South Australia</span><span class="hide-mobile">Call us: <a href="tel:0415414854">0415 414 854</a></span></div></div>
 <header><div class="container nav">
 <a class="logo" href="#"><img src="logo.jpg" alt="AV Cleaning"><span><b>AV Cleaning</b><small>ABSOLUTE VALUE IN CLEANLINESS</small></span></a>
-<nav class="navlinks" id="navlinks"><a href="#services">Our Services</a><a href="#why">Why AV Cleaning</a><a href="#pricing">Pricing</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></nav>
-<a class="btn" href="#contact">GET A FREE QUOTE</a><button class="hamb" aria-label="Open menu" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
+<nav class="navlinks" id="navlinks"><a href="#services">Our Services</a><a href="#why">Why AV Cleaning</a><a href="#pricing">Pricing</a><a href="#instant-quote">Instant Quote</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></nav>
+<a class="btn" href="#instant-quote">GET AN INSTANT ESTIMATE</a><button class="hamb" aria-label="Open menu" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
 </div></header>
 <main>
 <section class="hero"><div class="container hero-grid"><div><div class="kicker">Your local cleaning team in Adelaide</div><h1>A cleaner home.<br>A fresher start.</h1><p>From regular home cleaning to detailed deep cleans, AV Cleaning helps make your space feel fresh, comfortable and ready to enjoy.</p><div class="hero-actions"><a class="btn" href="#contact">REQUEST A FREE QUOTE</a><a class="btn blue" href="tel:0415414854">CALL 0415 414 854</a></div><div class="trustline"><span>Clear, upfront quotes</span><span>One-off or regular cleans</span><span>Local Adelaide service</span></div></div><div class="hero-photo"><img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1100&q=85" alt="Bright, freshly cleaned home interior" onerror="this.src='https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1100&q=85'"><div class="photo-label"><b>Absolute Value</b><small>in cleanliness, every visit</small></div></div></div></section>
@@ -49,7 +58,29 @@ footer{background:#0b2639;color:#d9e6ed;padding:30px 0;text-align:center;font-si
 <article class="price-card best"><div class="label">MORE DETAILED CLEAN</div><h3>Deep Clean</h3><div class="amount">$270 <small>/ visit</small></div><ul><li>Detailed kitchen cleaning</li><li>Bathroom and toilet deep clean</li><li>Bedrooms and living areas</li><li>Skirting boards and reachable details</li><li>Doors and accessible surfaces spot-cleaned</li><li>Vacuuming and mopping</li><li>Inside kitchen cabinets included</li></ul><a class="btn" href="#contact">BOOK A DEEP CLEAN</a></article>
 <article class="price-card"><div class="label">MOVING HOUSE?</div><h3>End of Lease</h3><div class="amount">Custom</div><ul><li>Property-specific checklist</li><li>Kitchen and bathroom cleaning</li><li>Bedrooms and living areas</li><li>Floors and accessible surfaces</li><li>Optional oven and window cleaning</li><li>Quote based on size and condition</li></ul><a class="btn blue" href="#contact">GET A FREE QUOTE</a></article>
 </div><p class="fine">Prices are guide prices for the property size shown. Larger homes, heavy build-up and additional services may require a revised quote.</p></div></section>
-<section id="extras"><div class="container"><div class="heading"><div class="kicker">Make it a little more complete</div><h2>Optional cleaning extras</h2><p>Add these services to your booking when you need a little more attention.</p></div><div class="extras">
+
+<section class="pricing" id="instant-quote"><div class="container">
+<div class="heading"><div class="kicker">Instant estimate</div><h2>Get your cleaning price in seconds</h2><p>Choose your property size and any extras to see an estimated price. No obligation — we'll confirm the final quote with you.</p></div>
+<div class="quote-tool"><div class="quote-layout">
+<div class="quote-fields">
+<div class="qfield qwide"><label for="qservice">Cleaning service</label><select id="qservice"><option value="standard">Standard Clean</option><option value="deep">Deep Clean</option><option value="lease">End of Lease — custom quote</option></select></div>
+<div class="qfield"><label for="qbed">Bedrooms</label><select id="qbed"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+<div class="qfield"><label for="qbath">Bathrooms</label><select id="qbath"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+<div class="qfield qwide"><label>Additional services</label><div class="qchecks">
+<label class="qcheck"><input type="checkbox" id="qkitchen"> Additional / detailed kitchen +$50</label>
+<label class="qcheck"><input type="checkbox" id="qoven"> Oven cleaning +$130</label>
+<label class="qcheck"><input type="checkbox" id="qdish"> Dishwasher interior +$35</label>
+<label class="qcheck"><input type="checkbox" id="qfridge"> Fridge interior +$50</label>
+<label class="qcheck"><input type="checkbox" id="qshower"> Shower screen treatment +$50</label>
+</div></div>
+<div class="qfield"><label for="qwindows">Interior windows ($8 each)</label><input type="number" id="qwindows" min="0" max="30" value="0"></div>
+<div class="qfield"><label for="qscreens">Flyscreens ($6 each)</label><input type="number" id="qscreens" min="0" max="30" value="0"></div>
+<div class="qfield qwide"><label for="qtracks">Window tracks & sills ($5 per window)</label><input type="number" id="qtracks" min="0" max="30" value="0"></div>
+</div>
+<div class="qsummary"><div><div class="small">YOUR ESTIMATED TOTAL</div><div class="qtotal" id="qtotal">$120</div><div class="small" id="qbase">Standard Clean · 2 bedrooms · 1 bathroom</div><div id="qbreakdown" style="margin-top:18px"><div class="qline"><span>Base clean</span><b>$120</b></div></div><p class="qnote" id="qdisclaimer">Estimate for a property in normal condition. Final price is confirmed after AV Cleaning reviews the property details and cleaning scope.</p></div><button class="btn" type="button" id="qsend">REQUEST THIS QUOTE</button></div>
+</div></div>
+<p class="fine">Standard Clean and Deep Clean base prices include 2 bedrooms, 1 bathroom and the main kitchen. Extra bedroom: $25 · Extra bathroom: $40. The $50 kitchen option is for an additional kitchen or a separately requested detailed kitchen service.</p>
+</div></section>\n<section id="extras"><div class="container"><div class="heading"><div class="kicker">Make it a little more complete</div><h2>Optional cleaning extras</h2><p>Add these services to your booking when you need a little more attention.</p></div><div class="extras">
 <div class="extra"><h3>Oven Cleaning</h3><b>From $130</b><p>Interior, racks, trays, glass and exterior surfaces.</p></div>
 <div class="extra"><h3>Interior Window Glass</h3><b>From $8 / window</b><p>Exterior glass can be quoted separately.</p></div>
 <div class="extra"><h3>Flyscreen Cleaning</h3><b>+$6 / screen</b><p>Accessible flyscreens cleaned and dried.</p></div>
@@ -72,4 +103,25 @@ footer{background:#0b2639;color:#d9e6ed;padding:30px 0;text-align:center;font-si
 <footer><div class="container"><div class="footbrand">AV Cleaning</div>Absolute Value in Cleanliness · Adelaide, South Australia<br>© 2026 AV Cleaning. All rights reserved.</div></footer>
 <a class="callfloat" href="tel:0415414854" aria-label="Call AV Cleaning">☎</a>
 <script>document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('open')));</script>
-</body></html>
+
+<script>
+(()=>{const $=id=>document.getElementById(id);const money=n=>'</html>+Math.round(n);
+function update(){const service=$('qservice').value,bed=+$('qbed').value,bath=+$('qbath').value;
+const lines=[];let total=0;
+if(service==='lease'){ $('qtotal').textContent='Custom';$('qbase').textContent='End of Lease Cleaning';$('qbreakdown').innerHTML='<div class="qline"><span>Property-specific quote</span><b>Contact us</b></div>';$('qdisclaimer').textContent='End of Lease cleaning is quoted individually based on property size, condition and checklist.';return;}
+const base=service==='deep'?270:120;total=base;lines.push(['Base '+(service==='deep'?'Deep':'Standard')+' Clean',base]);
+if(bed>2){const v=(bed-2)*25;total+=v;lines.push(['Extra bedrooms ('+(bed-2)+' × $25)',v]);}
+if(bath>1){const v=(bath-1)*40;total+=v;lines.push(['Extra bathrooms ('+(bath-1)+' × $40)',v]);}
+const add=(id,label,price)=>{if($(id).checked){total+=price;lines.push([label,price]);}};
+add('qkitchen','Additional / detailed kitchen',50);add('qoven','Oven cleaning',130);add('qdish','Dishwasher interior',35);add('qfridge','Fridge interior',50);add('qshower','Shower screen treatment',50);
+const qty=(id,label,price)=>{const n=Math.max(0,Math.min(30,parseInt($(id).value)||0));$(id).value=n;if(n){total+=n*price;lines.push([label+' ('+n+' × </html>+price+')',n*price]);}};
+qty('qwindows','Interior windows',8);qty('qscreens','Flyscreens',6);qty('qtracks','Window tracks & sills',5);
+$('qtotal').textContent=money(total);$('qbase').textContent=(service==='deep'?'Deep Clean':'Standard Clean')+' · '+bed+' bedroom'+(bed===1?'':'s')+' · '+bath+' bathroom'+(bath===1?'':'s');
+$('qbreakdown').innerHTML=lines.map(x=>'<div class="qline"><span>'+x[0]+'</span><b>'+money(x[1])+'</b></div>').join('');
+$('qdisclaimer').textContent='Estimate only. Final price is confirmed after AV Cleaning reviews the property condition and requested scope.';}
+document.querySelectorAll('#instant-quote select,#instant-quote input').forEach(el=>el.addEventListener('input',update));
+$('qsend').addEventListener('click',()=>{const s=$('qservice').value;const detail=s==='lease'?'End of Lease — custom quote':$('qbase').textContent+' — estimated '+$('qtotal').textContent;
+const msg='Instant quote request: '+detail+'. Extras: '+Array.from(document.querySelectorAll('#instant-quote input[type=checkbox]:checked')).map(x=>x.parentElement.textContent.trim()).join(', ')+'. Window qty: '+$('qwindows').value+', flyscreens: '+$('qscreens').value+', tracks/sills: '+$('qtracks').value+'. Please contact me to confirm the final quote.';
+$('qservice').value=s;const target=document.querySelector('.form textarea');if(target)target.value=msg;location.hash='contact';});
+update();})();
+</script>\n</body></html>

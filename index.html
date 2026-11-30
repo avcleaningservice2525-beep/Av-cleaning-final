@@ -88,11 +88,48 @@ header{background:#fff;border-bottom:1px solid #dcebe2}
 .include-kitchen input{accent-color:#69b92e}
 @media(max-width:760px){.hero-visual{height:auto!important;aspect-ratio:4/3}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.counter-row.property-counters{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.counter-row.property-counters .counter{padding:7px 5px}.counter-row.property-counters .counter button{width:25px;height:27px}}
 @media(max-width:420px){.gallery-grid{grid-template-columns:1fr}.counter-label{font-size:12px}.counter-row.property-counters .counter{padding:6px 3px}.counter-row.property-counters .counter button{width:22px;height:26px}}
+
+/* Final layout corrections: fitted logo, readable heading and correctly matched service tiles */
+.brand{width:190px!important;flex:0 0 190px!important;height:70px!important;overflow:hidden!important;justify-content:flex-start!important}
+.brand img{display:block!important;width:188px!important;height:64px!important;max-width:100%!important;max-height:64px!important;object-fit:contain!important;object-position:left center!important;background:transparent!important}
+.navlinks{gap:clamp(12px,1.8vw,22px);white-space:nowrap}
+.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,48px)}
+h1{font-size:clamp(36px,4.6vw,60px)!important;letter-spacing:-1.8px!important;line-height:1.08!important;max-width:100%!important;overflow-wrap:normal}
+h1 em{padding:0 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero-visual{width:100%;min-width:0;aspect-ratio:4/3;height:auto!important;overflow:hidden;border-radius:8px}
+.hero-visual .floating{display:none!important}
+.service-photo,.gallery-photo{display:block;width:100%;aspect-ratio:4/3;min-width:0;background-size:400% 300%;background-repeat:no-repeat}
+.photo-hero{background-position:0% 0%}
+.photo-window{background-position:33.333% 0%}
+.photo-bathroom{background-position:100% 0%}
+.photo-shower{background-position:100% 0%}
+.photo-kitchen{background-position:0% 50%}
+.photo-rangehood{background-position:33.333% 50%}
+.photo-fridge{background-position:66.666% 50%}
+.photo-oven{background-position:100% 50%}
+.photo-cooktop{background-position:0% 100%}
+.photo-cabinets{background-position:33.333% 100%}
+.gallery-card h3{line-height:1.25;overflow-wrap:break-word}
+.gallery-card p{line-height:1.45}
+.service-summary-copy{min-width:0}
+.service-summary-copy strong{line-height:1.25;overflow-wrap:break-word}
+@media(max-width:900px){.navlinks{gap:10px;font-size:11px}.brand{width:160px!important;flex-basis:160px!important}.brand img{width:158px!important}}
+@media(max-width:760px){
+ .hero-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+ h1{font-size:clamp(36px,8vw,48px)!important;letter-spacing:-1.2px!important;line-height:1.08!important}
+ .hero-visual{aspect-ratio:16/10}
+ .brand{width:155px!important;flex-basis:155px!important;height:60px!important}
+ .brand img{width:153px!important;height:56px!important}
+ .navlinks{white-space:normal}
+ .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:420px){.gallery-grid{grid-template-columns:1fr}.brand{width:145px!important;flex-basis:145px!important}.brand img{width:143px!important}}
+
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
-<a class="brand" href="#"><img src="avclean-logo.jpg" alt="AV Cleaning logo"><span>AV CLEANING<small>ABSOLUTE VALUE IN CLEANLINESS</small></span></a>
+<a class="brand" href="#"><img src="avclean-logo-fixed.svg" alt="AV Cleaning logo"><span>AV CLEANING<small>ABSOLUTE VALUE IN CLEANLINESS</small></span></a>
 <nav class="navlinks" id="navlinks"><a href="#quote">GET A QUOTE</a><a href="#scope">WHAT'S INCLUDED</a><a href="#gallery">GALLERY</a><a href="#contact">CONTACT</a></nav>
 <a class="nav-cta" href="#quote">GET MY INSTANT PRICE ↗</a><button class="menu" aria-label="Open menu" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
 </div></header>

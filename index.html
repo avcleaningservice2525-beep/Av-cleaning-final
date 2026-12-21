@@ -348,6 +348,7 @@ header:has(+ main) {box-shadow:0 4px 24px rgba(15,55,75,.05)}
   $('windowBookingControls').style.display=$('windowIncluded').checked?'grid':'none';
   $('ovenBookingControls').style.display=$('ovenIncluded').checked?'grid':'none';
   $('requestQuote').disabled=!anySelected;
+  renderIndividualPrices();
  }
  const windowPackage=$('windowPackage'),windowProperty=$('windowProperty');
  const windowPrices={standard:{apartment:100,two:100,three:250,double:400,multi:550},premium:{apartment:200,two:200,three:500,double:800,multi:1100}};
@@ -359,7 +360,7 @@ header:has(+ main) {box-shadow:0 4px 24px rgba(15,55,75,.05)}
   const deep=ovenService.value==='deep',large=ovenSize.value==='large';
   $('ovenPrice').textContent='From '+money(deep?(large?200:150):(large?150:100));
  }
- renderOvenPrice();
+ renderIndividualPrices();
  document.querySelectorAll('input[name="service"],#homeCleanIncluded,#windowIncluded,#ovenIncluded,#fridgeIncluded,#rangehoodCheck,#tidyIncluded,#kitchenIncluded,#windowPackage,#windowProperty,#ovenService,#ovenSize').forEach(el=>el.addEventListener('input',render));
  document.querySelectorAll('[data-counter]').forEach(btn=>btn.addEventListener('click',()=>{
   const key=btn.dataset.counter,delta=Number(btn.dataset.delta);

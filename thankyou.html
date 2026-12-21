@@ -1,92 +1,34 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
 <title>Thank You | AV Cleaning</title>
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-body{
-    font-family:Arial,sans-serif;
-    background:#f5f7fa;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    height:100vh;
-    margin:0;
-}
-
-.box{
-    background:white;
-    padding:60px;
-    border-radius:25px;
-    text-align:center;
-    max-width:600px;
-    box-shadow:0 10px 30px rgba(0,0,0,.1);
-
-    position:relative;
-}
-
-.box::before{
-    content:"";
-    position:absolute;
-    top:0;
-    left:0;
-    right:0;
-    bottom:0;
-
-    background:url('logo.jpg') center center no-repeat;
-    background-size:700px;
-
-    opacity:0.50;
-}
-
-.box h1,
-.box p,
-.box a{
-    position:relative;
-    z-index:1;
-}
-
-h1{
-    color:#111;
-    margin-bottom:20px;
-    font-weight:800;
-    text-shadow:0 2px 10px rgba(255,255,255,.9);
-}
-
-p{
-    font-size:20px;
-    color:#222;
-    line-height:1.6;
-    font-weight:500;
-}
-
-a{
-    display:inline-block;
-    margin-top:25px;
-    background:#28a745;
-    color:white;
-    padding:15px 35px;
-    border-radius:50px;
-    text-decoration:none;
-    font-weight:bold;
-}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(135deg,#eef7fc 0%,#f7fbf8 100%);font-family:'DM Sans',Arial,sans-serif;color:#173b56}
+.thankyou-card{position:relative;isolation:isolate;overflow:hidden;width:min(100%,680px);padding:64px 42px;text-align:center;background:#fff;border:1px solid #d9e8ee;border-radius:18px;box-shadow:0 18px 55px rgba(16,58,86,.12)}
+.thankyou-card:before{content:"";position:absolute;z-index:-2;inset:0;background:url('logo.jpg') center center/ min(90%,560px) auto no-repeat;opacity:.10}
+.thankyou-card:after{content:"";position:absolute;z-index:-1;inset:0;background:rgba(255,255,255,.76)}
+.logo{display:block;width:min(230px,65%);height:auto;object-fit:contain;margin:0 auto 25px}
+h1{font-family:'Manrope',Arial,sans-serif;font-size:clamp(29px,5vw,42px);line-height:1.15;letter-spacing:-1.2px;margin:0 0 18px;color:#087fbd;font-weight:800}
+p{font-size:17px;line-height:1.75;color:#23465d;margin:0 auto;max-width:510px}
+strong{color:#268a36}
+.back{display:inline-block;margin-top:30px;padding:14px 28px;border-radius:7px;background:#79b943;color:#103a56;text-decoration:none;font-weight:800;font-family:'Manrope',Arial,sans-serif;transition:transform .2s,background .2s}
+.back:hover{transform:translateY(-2px);background:#69aa35}
+@media(max-width:520px){.thankyou-card{padding:48px 24px}.logo{width:190px}p{font-size:15px}}
 </style>
 </head>
-
 <body>
-
-<div class="box">
-    <h1>Thank You For Contacting AV Cleaning!</h1>
-
-    <p>
-        Your request has been received successfully.
-        Our team will contact you shortly to discuss your cleaning needs.
-    </p>
-
-    <a href="/">Back To Home</a>
-</div>
-
+<main class="thankyou-card">
+<img class="logo" src="logo.jpg" alt="AV Cleaning logo">
+<h1>Thank You for Your Request!</h1>
+<p>Thank you for choosing <strong>AV Cleaning</strong>. We have received your cleaning request and our team will contact you shortly to discuss your requirements and confirm the details.</p>
+<a class="back" href="https://www.avcleaning.com.au/">Back to Home</a>
+</main>
 </body>
 </html>
-

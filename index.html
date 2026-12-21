@@ -525,8 +525,8 @@ header{height:80px;background:rgba(255,255,255,.96)}
   const meeting=Math.max(0,Number($('commercialMeetingRooms').value)||0);
   const desks=Math.max(0,Number($('commercialWorkstations').value)||0);
   const hasInputs=area>0||toilets>0||kitchens>0||meeting>0||desks>0;
-  const rawHours=hasInputs?(0.5+area*0.0055+toilets*0.35+kitchens*0.25+meeting*0.1+desks*0.005):0;
-  const hours=hasInputs?Math.max(1,Math.ceil(rawHours*4)/4):0;
+  const rawHours=hasInputs?(0.2+area*0.0055+toilets*0.35+kitchens*0.25+meeting*0.1+desks*0.02):0;
+  const hours=hasInputs?Math.max(1,Math.round(rawHours*100)/100):0;
   const price=hours*rate;
   const hoursLabel=Number.isInteger(hours)?String(hours):hours.toFixed(2);
   const windowAdded=$('commercialWindowIncluded').checked;

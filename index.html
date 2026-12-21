@@ -286,6 +286,10 @@ header:has(+ main) {box-shadow:0 4px 24px rgba(15,55,75,.05)}
 <label class="extra"><input type="checkbox" id="fridgeIncluded"> Fridge interior cleaning <b>+$50</b></label>
 <label class="extra"><input type="checkbox" id="rangehoodCheck"> Rangehood cleaning <b>+$30</b></label>
 <label class="extra"><input type="checkbox" id="tidyIncluded"> Kitchen cabinet tidy-up <b>from $20</b></label>
+<label class="extra"><input type="checkbox" id="airVentIncluded"> Air vent cleaning <b>Custom quote</b></label>
+<div class="booking-service-controls" id="airVentBookingControls"><label>Number of vents<input id="airVentCount" type="number" min="1" max="100" value="1"></label><p class="service-footnote">Final price depends on vent quantity, condition and access.</p></div>
+<label class="extra"><input type="checkbox" id="officeIncluded"> Commercial / office cleaning <b>Custom quote</b></label>
+<div class="booking-service-controls" id="officeBookingControls"><label>Approx. floor area (m²)<input id="officeArea" type="number" min="1" placeholder="e.g. 150"></label><label>Cleaning frequency<select id="officeFrequency"><option>One-off</option><option>Daily</option><option>Weekly</option><option>Fortnightly</option><option>Monthly</option></select></label><label>Number of bathrooms / toilets<input id="officeBathrooms" type="number" min="0" placeholder="e.g. 2"></label><label>Kitchen / break room<select id="officeKitchen"><option>Yes</option><option>No</option></select></label><p class="service-footnote">Tell us any extra requirements in the message below. We’ll prepare a tailored quote.</p></div>
 </div>
 
 <aside class="estimate"><div><div class="estimate-top">Your estimated price</div><div class="total" id="total">$40</div><div class="estimate-desc" id="estimateDesc">Standard clean · 2 bedrooms · 1 bathroom</div><div class="breakdown" id="breakdown"></div><p class="estimate-note" id="estimateNote">This is an estimate for a home in normal condition. We’ll confirm the final price after reviewing your property and cleaning requirements.</p><button class="primary" id="requestQuote" type="button">CONTINUE WITH THIS QUOTE ↗</button><div class="custom-note" id="leaseNote" hidden>End of lease cleaning is individually quoted. Send us your details and we’ll prepare a quote.</div></div></aside>
@@ -334,7 +338,9 @@ header:has(+ main) {box-shadow:0 4px 24px rgba(15,55,75,.05)}
   if($('fridgeIncluded').checked)add('Fridge interior cleaning',50);
   if($('rangehoodCheck').checked){if(includeHome&&deep)lines.push(['Rangehood cleaning (included in Deep Clean)',0]);else add('Rangehood cleaning',30);}
   if($('tidyIncluded').checked){needsCustom=true;lines.push(['Kitchen cabinet tidy-up','From $20']);}
-  const anySelected=includeHome||$('windowIncluded').checked||$('ovenIncluded').checked||$('fridgeIncluded').checked||$('rangehoodCheck').checked||$('tidyIncluded').checked;
+  if($('airVentIncluded').checked){needsCustom=true;lines.push(['Air vent cleaning · '+$('airVentCount').value+' vent(s)','Custom quote']);}
+  if($('officeIncluded').checked){needsCustom=true;lines.push(['Commercial / office cleaning · '+($('officeArea').value||'Area TBC')+' m² · '+$('officeFrequency').value,'Custom quote']);}
+  const anySelected=includeHome||$('windowIncluded').checked||$('ovenIncluded').checked||$('fridgeIncluded').checked||$('rangehoodCheck').checked||$('tidyIncluded').checked||$('airVentIncluded').checked||$('officeIncluded').checked;
   const standardHours=includeHome?(bed*.5+bath*.5+($('kitchenIncluded').checked?kitchen*.5:0)+living*.5):0;
   const hours=standardHours*(deep?2:1);
   $('total').textContent=needsCustom?'Custom quote':money(total);
@@ -347,6 +353,8 @@ header:has(+ main) {box-shadow:0 4px 24px rgba(15,55,75,.05)}
   $('homeCleaningOptions').style.display=includeHome?'block':'none';
   $('windowBookingControls').style.display=$('windowIncluded').checked?'grid':'none';
   $('ovenBookingControls').style.display=$('ovenIncluded').checked?'grid':'none';
+  $('airVentBookingControls').style.display=$('airVentIncluded').checked?'grid':'none';
+  $('officeBookingControls').style.display=$('officeIncluded').checked?'grid':'none';
   $('requestQuote').disabled=!anySelected;
   renderIndividualPrices();
  }
@@ -361,7 +369,7 @@ header:has(+ main) {box-shadow:0 4px 24px rgba(15,55,75,.05)}
   $('ovenPrice').textContent='From '+money(deep?(large?200:150):(large?150:100));
  }
  renderIndividualPrices();
- document.querySelectorAll('input[name="service"],#homeCleanIncluded,#windowIncluded,#ovenIncluded,#fridgeIncluded,#rangehoodCheck,#tidyIncluded,#kitchenIncluded,#windowPackage,#windowProperty,#ovenService,#ovenSize').forEach(el=>el.addEventListener('input',render));
+ document.querySelectorAll('input[name="service"],#homeCleanIncluded,#windowIncluded,#ovenIncluded,#fridgeIncluded,#rangehoodCheck,#tidyIncluded,#airVentIncluded,#airVentCount,#officeIncluded,#officeArea,#officeFrequency,#officeBathrooms,#officeKitchen,#kitchenIncluded,#windowPackage,#windowProperty,#ovenService,#ovenSize').forEach(el=>el.addEventListener('input',render));
  document.querySelectorAll('[data-counter]').forEach(btn=>btn.addEventListener('click',()=>{
   const key=btn.dataset.counter,delta=Number(btn.dataset.delta);
   if(key==='bed')bed=Math.max(0,Math.min(10,bed+delta));
@@ -373,7 +381,7 @@ header:has(+ main) {box-shadow:0 4px 24px rgba(15,55,75,.05)}
  }));
  $('requestQuote').addEventListener('click',()=>{
   const chosen=[...$('breakdown').querySelectorAll('.line')].map(x=>x.innerText.replace(/\n/g,' – ')).join('; ');
-  $('quoteMessage').value='Cleaning booking request: '+$('estimateDesc').textContent+'. Selected services: '+chosen+'. Estimated price: '+$('total').textContent+'. Property: '+bed+' bedrooms, '+bath+' bathrooms, '+kitchen+' kitchen(s), '+living+' additional living rooms. Please confirm the final quote and availability.';
+  $('quoteMessage').value='Cleaning booking request: '+$('estimateDesc').textContent+'. Selected services: '+chosen+'. Estimated price: '+$('total').textContent+'. Property: '+bed+' bedrooms, '+bath+' bathrooms, '+kitchen+' kitchen(s), '+living+' additional living rooms. Air vents: '+($('airVentIncluded').checked?$('airVentCount').value:'Not selected')+'. Office details: '+($('officeIncluded').checked?$('officeArea').value+' m²; '+$('officeFrequency').value+'; '+$('officeBathrooms').value+' bathrooms/toilets; kitchen/break room: '+$('officeKitchen').value:'Not selected')+'. Please confirm the final quote and availability.';
   location.hash='contact';
  });
  document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.navlinks').classList.remove('open')));

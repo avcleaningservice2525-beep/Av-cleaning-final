@@ -286,8 +286,8 @@ header:has(+ main) {box-shadow:0 4px 24px rgba(15,55,75,.05)}
 <label class="extra"><input type="checkbox" id="fridgeIncluded"> Fridge interior cleaning <b>+$50</b></label>
 <label class="extra"><input type="checkbox" id="rangehoodCheck"> Rangehood cleaning <b>+$30</b></label>
 <label class="extra"><input type="checkbox" id="tidyIncluded"> Kitchen cabinet tidy-up <b>from $20</b></label>
-<label class="extra"><input type="checkbox" id="airVentIncluded"> Air vent cleaning <b>Custom quote</b></label>
-<div class="booking-service-controls" id="airVentBookingControls"><label>Number of vents<input id="airVentCount" type="number" min="1" max="100" value="1"></label><p class="service-footnote">Final price depends on vent quantity, condition and access.</p></div>
+<label class="extra"><input type="checkbox" id="airVentIncluded"> Air vent cleaning <b>$7 / vent</b></label>
+<div class="booking-service-controls" id="airVentBookingControls"><label>Number of vents<input id="airVentCount" type="number" min="1" max="100" value="1"></label><p class="service-footnote">$7 per vent, including removal, cleaning and reinstallation. Extra charges may apply for difficult access or heavily soiled vents.</p></div>
 <label class="extra"><input type="checkbox" id="officeIncluded"> Commercial / office cleaning <b>Custom quote</b></label>
 <div class="booking-service-controls" id="officeBookingControls"><label>Approx. floor area (m²)<input id="officeArea" type="number" min="1" placeholder="e.g. 150"></label><label>Cleaning frequency<select id="officeFrequency"><option>One-off</option><option>Daily</option><option>Weekly</option><option>Fortnightly</option><option>Monthly</option></select></label><label>Number of bathrooms / toilets<input id="officeBathrooms" type="number" min="0" placeholder="e.g. 2"></label><label>Kitchen / break room<select id="officeKitchen"><option>Yes</option><option>No</option></select></label><p class="service-footnote">Tell us any extra requirements in the message below. We’ll prepare a tailored quote.</p></div>
 </div>
@@ -338,7 +338,7 @@ header:has(+ main) {box-shadow:0 4px 24px rgba(15,55,75,.05)}
   if($('fridgeIncluded').checked)add('Fridge interior cleaning',50);
   if($('rangehoodCheck').checked){if(includeHome&&deep)lines.push(['Rangehood cleaning (included in Deep Clean)',0]);else add('Rangehood cleaning',30);}
   if($('tidyIncluded').checked){needsCustom=true;lines.push(['Kitchen cabinet tidy-up','From $20']);}
-  if($('airVentIncluded').checked){needsCustom=true;lines.push(['Air vent cleaning · '+$('airVentCount').value+' vent(s)','Custom quote']);}
+  if($('airVentIncluded').checked){const ventCount=Math.max(1,Number($('airVentCount').value)||1);add('Air vent cleaning · '+ventCount+' vent(s) × $7',ventCount*7);}
   if($('officeIncluded').checked){needsCustom=true;lines.push(['Commercial / office cleaning · '+($('officeArea').value||'Area TBC')+' m² · '+$('officeFrequency').value,'Custom quote']);}
   const anySelected=includeHome||$('windowIncluded').checked||$('ovenIncluded').checked||$('fridgeIncluded').checked||$('rangehoodCheck').checked||$('tidyIncluded').checked||$('airVentIncluded').checked||$('officeIncluded').checked;
   const standardHours=includeHome?(bed*.5+bath*.5+($('kitchenIncluded').checked?kitchen*.5:0)+living*.5):0;

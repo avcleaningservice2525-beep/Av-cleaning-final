@@ -536,12 +536,12 @@ header{height:80px;background:rgba(255,255,255,.96)}
   }[freq]||1;
   const rawHours=(0.6+area*0.008+toilets*0.45+kitchens*0.35+meeting*0.15+desks*0.01)*frequencyFactor;
   const hours=Math.max(2.5,Math.ceil(rawHours*4)/4);
-  const price=Math.ceil((hours*rate)/5)*5;
+  const price=hours*rate;
   const windowAdded=$('commercialWindowIncluded').checked;
   $('commercialTotal').textContent=money(price);
-  $('commercialEstimateDesc').textContent=(type==='regular'?'Regular':'One-off')+' office cleaning · estimated '+hours.toFixed(2).replace(/\\.?0+$/,'')+' cleaner-hours';
+  $('commercialEstimateDesc').textContent=(type==='regular'?'Regular':'One-off')+' office cleaning · '++hours.toFixed(2).replace(/\\.?0+$/,'')+' estimated hours';
   $('commercialBreakdown').innerHTML=
-    '<div class="line"><span>Estimated cleaning time</span><b>'+hours.toFixed(2).replace(/\\.?0+$/,'')+' cleaner-hours</b></div>'+
+    '<div class="line"><span>Estimated cleaning time</span><b>'+hours.toFixed(2).replace(/\\.?0+$/,'')+' hours</b></div>'+
     '<div class="line"><span>Rate</span><b>$'+rate+' / cleaner-hour</b></div>'+
     '<div class="line"><span>Floor area</span><b>'+(area?area+' m²':'Not entered')+'</b></div>'+
     '<div class="line"><span>Bathrooms / toilets</span><b>'+toilets+'</b></div>'+

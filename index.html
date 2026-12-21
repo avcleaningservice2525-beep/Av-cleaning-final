@@ -534,13 +534,14 @@ header{height:80px;background:rgba(255,255,255,.96)}
     'Monthly':1.25,
     'One-off':1.3
   }[freq]||1;
-  const rawHours=(0.6+area*0.008+toilets*0.45+kitchens*0.35+meeting*0.15+desks*0.01)*frequencyFactor;
-  const hours=Math.max(2.5,Math.ceil(rawHours*4)/4);
+  const hasInputs=area>0||toilets>0||kitchens>0||meeting>0||desks>0;
+  const rawHours=hasInputs?(0.6+area*0.008+toilets*0.45+kitchens*0.35+meeting*0.15+desks*0.01)*frequencyFactor:0;
+  const hours=hasInputs?Math.max(2.5,Math.ceil(rawHours*4)/4):0;
   const price=hours*rate;
   const hoursLabel=Number.isInteger(hours)?String(hours):hours.toFixed(2);
   const windowAdded=$('commercialWindowIncluded').checked;
   $('commercialTotal').textContent=money(price);
-  $('commercialEstimateDesc').textContent=(type==='regular'?'Regular':'One-off')+' office cleaning · '+hoursLabel+' estimated hours';
+  $('commercialEstimateDesc').textContent=hasInputs?(type==='regular'?'Regular':'One-off')+' office cleaning · '+hoursLabel+' estimated hours':'Enter your workplace details to calculate the price';
   $('commercialBreakdown').innerHTML=
     '<div class="line"><span>Estimated cleaning time</span><b>'+hoursLabel+' hours</b></div>'+
     '<div class="line"><span>Rate</span><b>$'+rate+' / cleaner-hour</b></div>'+
@@ -551,7 +552,7 @@ header{height:80px;background:rgba(255,255,255,.96)}
     '<div class="line"><span>Workstations / desks</span><b>'+desks+'</b></div>'+
     (windowAdded?'<div class="line"><span>Commercial window cleaning</span><b>Quoted separately · '+$('commercialWindowFrequency').value+'</b></div>':'');
   $('commercialWindowControls').style.display=windowAdded?'grid':'none';
-  $('commercialEstimateNote').textContent='Estimated price in AUD, calculated at $55 per cleaner-hour using the details entered. Final price may change if the actual site condition or cleaning scope is different.';
+  $('commercialEstimateNote').textContent=hasInputs?'Estimated price in AUD, calculated at $55 per cleaner-hour using the details entered. Final price may change if the actual site condition or cleaning scope is different.':'Your price and estimated hours will appear here once you enter the workplace details.';
 }
  document.querySelectorAll('input[name="commercialType"],#commercialFrequency,#commercialArea,#commercialBathrooms,#commercialKitchens,#commercialMeetingRooms,#commercialWorkstations,#commercialNotes,#commercialWindowIncluded,#commercialWindowFrequency,#commercialWindowDetails').forEach(el=>el.addEventListener('input',renderCommercial));
  function renderStandaloneWindow(){const pkg=$('standaloneWindowPackage').value,prop=$('standaloneWindowProperty').value,price=windowPrices[pkg][prop];$('standaloneWindowTotal').textContent=price===null?'Custom quote':'$'+price;$('standaloneWindowDesc').textContent=(pkg==='premium'?'Premium':'Standard')+' window cleaning · '+windowNames[prop];$('standaloneWindowBreakdown').innerHTML='<div class="line"><span>Package</span><b>'+(pkg==='premium'?'Premium':'Standard')+'</b></div><div class="line"><span>Property</span><b>'+windowNames[prop]+'</b></div>';}

@@ -530,17 +530,19 @@ header{height:80px;background:rgba(255,255,255,.96)}
   const price=hours*rate;
   const hoursLabel=Number.isInteger(hours)?String(hours):hours.toFixed(2);
   const windowAdded=$('commercialWindowIncluded').checked;
-  $('commercialTotal').textContent=money(price);
-  $('commercialEstimateDesc').textContent=hasInputs?'Office cleaning estimate · $55 per cleaner per hour':'From $55 per cleaner per hour';
+  $('commercialTotal').textContent=hasInputs?money(price):'From $55';
+  $('commercialEstimateDesc').textContent=hasInputs?'Office cleaning estimate · $55 per cleaner per hour':'$55 per cleaner per hour';
   $('commercialBreakdown').innerHTML=
     '<div class="line"><span>Estimated cleaning time</span><b>'+hoursLabel+' hours</b></div>'+
-    '<div class="line"><span>Hourly rate</span><b>
+    '<div class="line"><span>Hourly rate</span><b>$'+rate+' per cleaner per hour</b></div>'+
+    '<div class="line"><span>Floor area</span><b>'+(area?area+' m²':'Not entered')+'</b></div>'+
+    '<div class="line"><span>Bathrooms / toilets</span><b>'+toilets+'</b></div>'+
     '<div class="line"><span>Kitchens / break rooms</span><b>'+kitchens+'</b></div>'+
     '<div class="line"><span>Meeting rooms</span><b>'+meeting+'</b></div>'+
     '<div class="line"><span>Workstations / desks</span><b>'+desks+'</b></div>'+
     (windowAdded?'<div class="line"><span>Commercial window cleaning</span><b>Quoted separately · '+$('commercialWindowFrequency').value+'</b></div>':'');
   $('commercialWindowControls').style.display=windowAdded?'grid':'none';
-  $('commercialEstimateNote').textContent=hasInputs?'Estimated price in AUD, calculated at $55 per cleaner-hour using the details entered. Final price may change if the actual site condition or cleaning scope is different.':'Your price and estimated hours will appear here once you enter the workplace details.';
+  $('commercialEstimateNote').textContent=hasInputs?'Estimated price in AUD, calculated at $55 per cleaner per hour using the details entered. Final price may change if the actual site condition or cleaning scope is different.':'Enter workplace details to calculate the estimated price.';
 }
  document.querySelectorAll('#commercialArea,#commercialBathrooms,#commercialKitchens,#commercialMeetingRooms,#commercialWorkstations,#commercialNotes,#commercialWindowIncluded,#commercialWindowFrequency,#commercialWindowDetails').forEach(el=>el.addEventListener('input',renderCommercial));
  function renderStandaloneWindow(){const pkg=$('standaloneWindowPackage').value,prop=$('standaloneWindowProperty').value,price=windowPrices[pkg][prop];$('standaloneWindowTotal').textContent=price===null?'Custom quote':'$'+price;$('standaloneWindowDesc').textContent=(pkg==='premium'?'Premium':'Standard')+' window cleaning · '+windowNames[prop];$('standaloneWindowBreakdown').innerHTML='<div class="line"><span>Package</span><b>'+(pkg==='premium'?'Premium':'Standard')+'</b></div><div class="line"><span>Property</span><b>'+windowNames[prop]+'</b></div>';}

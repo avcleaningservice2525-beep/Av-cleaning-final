@@ -355,7 +355,7 @@ header:has(+ main) {box-shadow:0 4px 24px rgba(15,55,75,.05)}
  const ovenService=$('ovenService'),ovenSize=$('ovenSize');
  function renderOvenPrice(){
   const deep=ovenService.value==='deep',large=ovenSize.value==='large';
-  const price=deep?(large?200:130):(large?150:100);
+  const price=deep?(large?250:150):(large?150:100);
   $('ovenPriceLabel').textContent=(deep?'Deep':'General')+' Oven Clean · '+(large?'Large oven':'Standard oven');
   $('ovenPrice').textContent='From '+money(price);
  }

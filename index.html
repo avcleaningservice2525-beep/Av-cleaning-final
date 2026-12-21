@@ -262,8 +262,8 @@ header:has(+ main) {box-shadow:0 4px 24px rgba(15,55,75,.05)}
 <section class="quote-section" id="quote"><div class="wrap"><div class="section-top"><div class="eyebrow">Your quote, your way</div><h2>How much will your clean cost?</h2><p>Choose your service and property details below. Your estimate updates automatically.</p></div>
 <div class="quote-card"><div class="quote-form">
 <div class="step-label">STEP 01 · CHOOSE YOUR SERVICES</div><h3>What would you like us to clean?</h3>
-<label class="include-kitchen"><input id="homeCleanIncluded" type="checkbox" checked> Include home cleaning</label>
-<div id="homeCleaningOptions">
+<label class="include-kitchen"><input id="homeCleanIncluded" type="checkbox" checked> Include residential cleaning</label>
+<div id="homeCleaningOptions"><div class="step-label">RESIDENTIAL CLEANING</div><h3>Residential property details</h3>
 <div class="field"><div class="choices">
 <label class="choice"><input type="radio" name="service" value="standard" checked><span>Standard clean</span></label>
 <label class="choice"><input type="radio" name="service" value="deep"><span>Deep clean</span></label>
@@ -288,8 +288,7 @@ header:has(+ main) {box-shadow:0 4px 24px rgba(15,55,75,.05)}
 <label class="extra"><input type="checkbox" id="tidyIncluded"> Kitchen cabinet tidy-up <b>from $20</b></label>
 <label class="extra"><input type="checkbox" id="airVentIncluded"> Air vent cleaning <b>$7 / vent</b></label>
 <div class="booking-service-controls" id="airVentBookingControls"><label>Number of vents<input id="airVentCount" type="number" min="1" max="100" value="1"></label><p class="service-footnote">$7 per vent, including removal, cleaning and reinstallation. Extra charges may apply for difficult access or heavily soiled vents.</p></div>
-<label class="extra"><input type="checkbox" id="officeIncluded"> Commercial / office cleaning <b>Custom quote</b></label>
-<div class="booking-service-controls" id="officeBookingControls"><label>Approx. floor area (m²)<input id="officeArea" type="number" min="1" placeholder="e.g. 150"></label><label>Cleaning frequency<select id="officeFrequency"><option>One-off</option><option>Daily</option><option>Weekly</option><option>Fortnightly</option><option>Monthly</option></select></label><label>Number of bathrooms / toilets<input id="officeBathrooms" type="number" min="0" placeholder="e.g. 2"></label><label>Kitchen / break room<select id="officeKitchen"><option>Yes</option><option>No</option></select></label><p class="service-footnote">Tell us any extra requirements in the message below. We’ll prepare a tailored quote.</p></div>
+<div class="step-label">STEP 03 · COMMERCIAL CLEANING</div><h3>Commercial / office cleaning calculator</h3><p class="service-footnote">Enter your workplace details separately from residential cleaning. We’ll use these details to prepare a tailored quote.</p><label class="extra"><input type="checkbox" id="officeIncluded"> Include commercial / office cleaning <b>Custom quote</b></label><div class="booking-service-controls" id="officeBookingControls"><label>Approx. floor area (m²)<input id="officeArea" type="number" min="1" placeholder="e.g. 150"></label><label>Cleaning frequency<select id="officeFrequency"><option>One-off</option><option>Daily</option><option>Weekly</option><option>Fortnightly</option><option>Monthly</option></select></label><label>Number of bathrooms / toilets<input id="officeBathrooms" type="number" min="0" placeholder="e.g. 2"></label><label>Kitchen / break room<select id="officeKitchen"><option>Yes</option><option>No</option></select></label><label>Number of meeting rooms<input id="officeMeetingRooms" type="number" min="0" placeholder="e.g. 2"></label><label>Number of workstations / desks<input id="officeWorkstations" type="number" min="0" placeholder="e.g. 20"></label><p class="service-footnote">Add any special requirements in the message below. We’ll confirm the final price based on the site and cleaning scope.</p></div>
 </div>
 
 <aside class="estimate"><div><div class="estimate-top">Your estimated price</div><div class="total" id="total">$40</div><div class="estimate-desc" id="estimateDesc">Standard clean · 2 bedrooms · 1 bathroom</div><div class="breakdown" id="breakdown"></div><p class="estimate-note" id="estimateNote">This is an estimate for a home in normal condition. We’ll confirm the final price after reviewing your property and cleaning requirements.</p><button class="primary" id="requestQuote" type="button">CONTINUE WITH THIS QUOTE ↗</button><div class="custom-note" id="leaseNote" hidden>End of lease cleaning is individually quoted. Send us your details and we’ll prepare a quote.</div></div></aside>
@@ -369,7 +368,7 @@ header:has(+ main) {box-shadow:0 4px 24px rgba(15,55,75,.05)}
   $('ovenPrice').textContent='From '+money(deep?(large?200:150):(large?150:100));
  }
  renderIndividualPrices();
- document.querySelectorAll('input[name="service"],#homeCleanIncluded,#windowIncluded,#ovenIncluded,#fridgeIncluded,#rangehoodCheck,#tidyIncluded,#airVentIncluded,#airVentCount,#officeIncluded,#officeArea,#officeFrequency,#officeBathrooms,#officeKitchen,#kitchenIncluded,#windowPackage,#windowProperty,#ovenService,#ovenSize').forEach(el=>el.addEventListener('input',render));
+ document.querySelectorAll('input[name="service"],#homeCleanIncluded,#windowIncluded,#ovenIncluded,#fridgeIncluded,#rangehoodCheck,#tidyIncluded,#airVentIncluded,#airVentCount,#officeIncluded,#officeArea,#officeFrequency,#officeBathrooms,#officeKitchen,#officeMeetingRooms,#officeWorkstations,#kitchenIncluded,#windowPackage,#windowProperty,#ovenService,#ovenSize').forEach(el=>el.addEventListener('input',render));
  document.querySelectorAll('[data-counter]').forEach(btn=>btn.addEventListener('click',()=>{
   const key=btn.dataset.counter,delta=Number(btn.dataset.delta);
   if(key==='bed')bed=Math.max(0,Math.min(10,bed+delta));
@@ -381,7 +380,7 @@ header:has(+ main) {box-shadow:0 4px 24px rgba(15,55,75,.05)}
  }));
  $('requestQuote').addEventListener('click',()=>{
   const chosen=[...$('breakdown').querySelectorAll('.line')].map(x=>x.innerText.replace(/\n/g,' – ')).join('; ');
-  $('quoteMessage').value='Cleaning booking request: '+$('estimateDesc').textContent+'. Selected services: '+chosen+'. Estimated price: '+$('total').textContent+'. Property: '+bed+' bedrooms, '+bath+' bathrooms, '+kitchen+' kitchen(s), '+living+' additional living rooms. Air vents: '+($('airVentIncluded').checked?$('airVentCount').value:'Not selected')+'. Office details: '+($('officeIncluded').checked?$('officeArea').value+' m²; '+$('officeFrequency').value+'; '+$('officeBathrooms').value+' bathrooms/toilets; kitchen/break room: '+$('officeKitchen').value:'Not selected')+'. Please confirm the final quote and availability.';
+  $('quoteMessage').value='Cleaning booking request: '+$('estimateDesc').textContent+'. Selected services: '+chosen+'. Estimated price: '+$('total').textContent+'. Property: '+bed+' bedrooms, '+bath+' bathrooms, '+kitchen+' kitchen(s), '+living+' additional living rooms. Air vents: '+($('airVentIncluded').checked?$('airVentCount').value:'Not selected')+'. Commercial / office details: '+($('officeIncluded').checked?$('officeArea').value+' m²; '+$('officeFrequency').value+'; '+$('officeBathrooms').value+' bathrooms/toilets; kitchen/break room: '+$('officeKitchen').value+'; '+$('officeMeetingRooms').value+' meeting rooms; '+$('officeWorkstations').value+' workstations/desks':'Not selected')+'. Please confirm the final quote and availability.';
   location.hash='contact';
  });
  document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.navlinks').classList.remove('open')));

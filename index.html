@@ -344,7 +344,7 @@ header:has(+ main) {box-shadow:0 4px 24px rgba(15,55,75,.05)}
   $('rangehoodOption').style.display=deep?'none':'block';
  }
  const windowPackage=$('windowPackage'),windowProperty=$('windowProperty');
- const windowPrices={standard:{apartment:120,two:100,three:200,five:260,double:280,multi:null},premium:{apartment:180,two:150,three:300,five:380,double:380,multi:null}};
+ const windowPrices={standard:{apartment:100,two:100,three:200,five:260,double:280,multi:null},premium:{apartment:200,two:200,three:400,five:520,double:560,multi:null}};
  const windowNames={apartment:'Apartment / unit',two:'2–3 bedroom · single storey',three:'3–4 bedroom · single storey',five:'5+ bedroom · single storey',double:'Double-storey house',multi:'Three storeys or more'};
  function renderWindowPrice(){
   const pack=windowPackage.value,prop=windowProperty.value,price=windowPrices[pack][prop];

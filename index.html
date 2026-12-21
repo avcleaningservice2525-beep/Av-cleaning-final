@@ -452,7 +452,7 @@ header{height:80px;background:rgba(255,255,255,.96)}
 
 
 <section class="contact" id="contact"><div class="wrap contact-grid"><div><div class="eyebrow">Let's get your clean booked</div><h2>Ready for a fresher home?</h2><p>Send your quote request and AV Cleaning will get back to you to confirm the details, final price and a suitable time.</p><div class="contact-details">AV Cleaning · Adelaide, South Australia<br>Phone: <a href="tel:0415414854">0415 414 854</a><br>Email: <a href="mailto:avclean25@gmail.com">avclean25@gmail.com</a><br>Instagram: <a href="https://www.instagram.com/avcleaning_adl">@avcleaning_adl</a><br>ABN: 85 990 912 136</div></div>
-<form class="contact-form" action="https://formsubmit.co/avclean25@gmail.com" method="POST"><h3>Request your cleaning quote</h3><input name="name" placeholder="Your name" required><input name="phone" type="tel" placeholder="Phone number" required><input class="wide" name="email" type="email" placeholder="Email address" required><input class="wide" name="address" placeholder="Suburb / property address"><input class="wide" name="preferred_date" type="text" placeholder="Preferred date / time (optional)"><textarea id="quoteMessage" name="message" placeholder="Your quote details and any questions"></textarea><input type="hidden" name="_subject" value="New AV Cleaning quote request"><input type="hidden" name="_next" value="https://www.avcleaning.com.au/thankyou.html"><button class="primary" type="submit">SEND MY REQUEST ↗</button></form></div></section>
+<form class="contact-form" id="avContactForm" action="https://formsubmit.co/avclean25@gmail.com" method="POST"><h3>Request your cleaning quote</h3><input name="name" placeholder="Your name" required><input name="phone" type="tel" placeholder="Phone number" required><input class="wide" name="email" type="email" placeholder="Email address" required><input class="wide" name="address" placeholder="Suburb / property address"><input class="wide" name="preferred_date" type="text" placeholder="Preferred date / time (optional)"><textarea id="quoteMessage" name="message" placeholder="Your quote details and any questions"></textarea><input type="hidden" name="_subject" value="New AV Cleaning website quote request"><input type="hidden" name="_template" value="table"><input type="hidden" name="_replyto" id="formReplyTo" value=""><input type="hidden" name="_url" value="https://www.avcleaning.com.au/"><input type="hidden" name="_next" value="https://www.avcleaning.com.au/thankyou.html"><button class="primary" type="submit">SEND MY REQUEST ↗</button></form></div></section>
 </main><footer class="foot"><div class="wrap"><strong>AV CLEANING</strong><br>Absolute Value in Cleanliness · Adelaide, South Australia<br>© 2026 AV Cleaning. All rights reserved.</div></footer><a class="call-now-float" href="tel:+61415414854" aria-label="Call AV Cleaning on 0415 414 854"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.56 3.57.56a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.24.19 2.45.56 3.57a1 1 0 01-.25 1.02l-2.19 2.2z"/></svg>CALL NOW</a>
 <script>
 (()=>{
@@ -553,6 +553,24 @@ header{height:80px;background:rgba(255,255,255,.96)}
   const chosen=[...$('breakdown').querySelectorAll('.line')].map(x=>x.innerText.replace(/\n/g,' – ')).join('; ');
   $('quoteMessage').value='Cleaning booking request: '+$('estimateDesc').textContent+'. Selected services: '+chosen+'. Estimated price: '+$('total').textContent+'. Property: '+bed+' bedrooms, '+bath+' bathrooms, '+kitchen+' kitchen(s), '+living+' additional living rooms. Air vents: '+($('airVentIncluded').checked?$('airVentCount').value:'Not selected')+'. Please confirm the final quote and availability.';
   location.hash='contact';
+ });
+ const contactForm=$('avContactForm');
+ contactForm.addEventListener('submit',()=>{
+  $('formReplyTo').value=contactForm.querySelector('[name="email"]').value.trim();
+  const message=$('quoteMessage');
+  if(!message.value.trim()){
+   const service=document.querySelector('input[name="service"]:checked');
+   const details=[];
+   if($('homeCleanIncluded').checked)details.push('House cleaning: '+(service?service.value:'not specified')+'; bedrooms: '+bed+'; bathrooms: '+bath+'; kitchen + main living: '+kitchen+'; additional living rooms: '+living);
+   if($('windowIncluded').checked)details.push('Window cleaning: '+$('windowPackage').value+'; '+$('windowProperty').value);
+   if($('ovenIncluded').checked)details.push('Oven cleaning: '+$('ovenService').value+'; '+$('ovenSize').value);
+   if($('fridgeIncluded').checked)details.push('Fridge interior cleaning');
+   if($('rangehoodCheck').checked)details.push('Rangehood cleaning');
+   if($('tidyIncluded').checked)details.push('Kitchen cabinet tidy-up');
+   if($('airVentIncluded').checked)details.push('Air vent cleaning: '+$('airVentCount').value+' vents');
+   if($('commercialArea').value||$('commercialBathrooms').value||$('commercialWorkstations').value)details.push('Office cleaning: '+$('commercialArea').value+' m²; toilets: '+$('commercialBathrooms').value+'; break rooms: '+$('commercialKitchens').value+'; meeting rooms: '+$('commercialMeetingRooms').value+'; desks: '+$('commercialWorkstations').value+'; estimate: '+$('commercialTotal').textContent);
+   message.value=details.length?details.join(' | '):'General cleaning enquiry. Please contact me to discuss my requirements.';
+  }
  });
  document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.navlinks').classList.remove('open')));
  render();

@@ -525,18 +525,25 @@ header{height:80px;background:rgba(255,255,255,.96)}
   const meeting=Math.max(0,Number($('commercialMeetingRooms').value)||0);
   const desks=Math.max(0,Number($('commercialWorkstations').value)||0);
   const hasInputs=area>0||toilets>0||kitchens>0||meeting>0||desks>0;
-  // Calibrated so a 200 m² office with 2 toilets, 1 break room,
-  // 1 meeting room and 20 desks estimates at 2.75 cleaner-hours.
   const rawHours=hasInputs?(0.5+area*0.0055+toilets*0.35+kitchens*0.25+meeting*0.1+desks*0.005):0;
   const hours=hasInputs?Math.max(1,Math.ceil(rawHours*4)/4):0;
   const price=hours*rate;
   const hoursLabel=Number.isInteger(hours)?String(hours):hours.toFixed(2);
   const windowAdded=$('commercialWindowIncluded').checked;
   $('commercialTotal').textContent=hasInputs?money(price):'$0';
-  $('commercialEstimateDesc').textContent=hasInputs?'Office cleaning estimate · $55 per cleaner per hour':'$55 per cleaner per hour';
+  $('commercialEstimateDesc').textContent='Rate: $55 per hour per cleaner';
   $('commercialBreakdown').innerHTML=
-    '<div class="line"><span>Estimated cleaning time</span><b>'+hoursLabel+' hours</b></div>'+
-    '<div class="line"><span>Hourly rate</span><b>
+    '<div class="line"><span>Estimated cleaning time</span><b>'+hoursLabel+' cleaner-hours</b></div>'+
+    '<div class="line"><span>Rate</span><b>$55 per hour per cleaner</b></div>'+
+    '<div class="line"><span>Floor area</span><b>'+(area?area+' m²':'Not entered')+'</b></div>'+
+    '<div class="line"><span>Bathrooms / toilets</span><b>'+toilets+'</b></div>'+
+    '<div class="line"><span>Kitchens / break rooms</span><b>'+kitchens+'</b></div>'+
+    '<div class="line"><span>Meeting rooms</span><b>'+meeting+'</b></div>'+
+    '<div class="line"><span>Workstations / desks</span><b>'+desks+'</b></div>'+
+    (windowAdded?'<div class="line"><span>Commercial window cleaning</span><b>Quoted separately · '+$('commercialWindowFrequency').value+'</b></div>':'');
+  $('commercialWindowControls').style.display=windowAdded?'grid':'none';
+  $('commercialEstimateNote').textContent=hasInputs?'Estimated price in AUD, calculated at $55 per hour per cleaner using the details entered. Final price may change if the actual site condition or cleaning scope is different.':'Enter workplace details to calculate the estimated price.';
+}
  document.querySelectorAll('#commercialArea,#commercialBathrooms,#commercialKitchens,#commercialMeetingRooms,#commercialWorkstations,#commercialNotes,#commercialWindowIncluded,#commercialWindowFrequency,#commercialWindowDetails').forEach(el=>el.addEventListener('input',renderCommercial));
  function renderStandaloneWindow(){const pkg=$('standaloneWindowPackage').value,prop=$('standaloneWindowProperty').value,price=windowPrices[pkg][prop];$('standaloneWindowTotal').textContent=price===null?'Custom quote':'$'+price;$('standaloneWindowDesc').textContent=(pkg==='premium'?'Premium':'Standard')+' window cleaning · '+windowNames[prop];$('standaloneWindowBreakdown').innerHTML='<div class="line"><span>Package</span><b>'+(pkg==='premium'?'Premium':'Standard')+'</b></div><div class="line"><span>Property</span><b>'+windowNames[prop]+'</b></div>';}
  document.querySelectorAll('#standaloneWindowPackage,#standaloneWindowProperty').forEach(el=>el.addEventListener('input',renderStandaloneWindow));

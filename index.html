@@ -265,6 +265,33 @@ h1 .hero-highlight{font-style:normal;background:none!important;padding:0!importa
 .call-now-float:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(18,59,85,.28)}
 @media(max-width:760px){.call-now-float{right:14px;bottom:18px;padding:13px 17px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){.call-now-float{transition:none}}
+
+/* Cleaning-inspired photo backgrounds using AV Cleaning's own supplied photos */
+.hero,.quote-section,.contact{
+ background-color:#f7f8f5;
+ background-image:linear-gradient(105deg,rgba(247,248,245,.94),rgba(247,248,245,.84)),url('/images/A9401448-5200-4559-A9A6-2E5764F5AD82.png');
+ background-size:cover;
+ background-position:center;
+ background-repeat:no-repeat;
+}
+#office-quote{
+ background-image:linear-gradient(105deg,rgba(247,248,245,.95),rgba(247,248,245,.88)),url('/images/DSCF0385.jpeg');
+ background-position:center 45%;
+}
+#window-quote{
+ background-image:linear-gradient(105deg,rgba(237,243,247,.94),rgba(237,243,247,.84)),url('/images/DSCF0354.jpeg');
+ background-position:center;
+}
+#scope{
+ background-image:linear-gradient(105deg,rgba(237,243,239,.96),rgba(237,243,239,.90)),url('/images/DSCF0412.jpeg');
+ background-size:cover;background-position:center;
+}
+.contact{
+ background-image:linear-gradient(105deg,rgba(247,248,245,.95),rgba(247,248,245,.87)),url('/images/DSCF0419.jpeg');
+}
+@media(max-width:760px){
+ .hero,.quote-section,.contact,#scope{background-attachment:scroll;background-position:center}
+}
 </style>
 </head>
 <body>

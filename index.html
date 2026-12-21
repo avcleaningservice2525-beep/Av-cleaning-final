@@ -362,7 +362,7 @@ header:has(+ main) {box-shadow:0 4px 24px rgba(15,55,75,.05)}
  ovenService.addEventListener('change',renderOvenPrice);
  ovenSize.addEventListener('change',renderOvenPrice);
  renderOvenPrice();
- document.querySelectorAll('input[name="service"],[data-extra],#rangehoodCheck,#rangehoodQty,#kitchenIncluded').forEach(el=>el.addEventListener('input',render));
+ document.querySelectorAll('input[name="service"],[data-extra],#rangehoodCheck,#kitchenIncluded').forEach(el=>el.addEventListener('input',render));
  document.querySelectorAll('[data-counter]').forEach(btn=>btn.addEventListener('click',()=>{
   const key=btn.dataset.counter,delta=Number(btn.dataset.delta);
   if(key==='bed')bed=Math.max(0,Math.min(10,bed+delta));

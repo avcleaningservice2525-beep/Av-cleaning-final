@@ -332,7 +332,7 @@ header:has(+ main) {box-shadow:0 4px 24px rgba(15,55,75,.05)}
   if($('windowIncluded').checked){const wp=windowPackage.value,prop=windowProperty.value,price=windowPrices[wp][prop];if(price===null){needsCustom=true;lines.push([(wp==='premium'?'Premium':'Standard')+' window cleaning','Custom quote']);}else add((wp==='premium'?'Premium':'Standard')+' window cleaning · '+windowNames[prop],price);}
   if($('ovenIncluded').checked){const large=ovenSize.value==='large',deepOven=ovenService.value==='deep',price=deepOven?(large?200:150):(large?150:100);add((deepOven?'Deep':'General')+' oven cleaning · '+(large?'Large':'Standard'),price);}
   if($('fridgeIncluded').checked)add('Fridge interior cleaning',50);
-  if($('rangehoodCheck').checked)add('Rangehood cleaning',30);
+  if($('rangehoodCheck').checked){if(includeHome&&deep)lines.push(['Rangehood cleaning (included in Deep Clean)',0]);else add('Rangehood cleaning',30);}
   if($('tidyIncluded').checked){needsCustom=true;lines.push(['Kitchen cabinet tidy-up','From $20']);}
   const anySelected=includeHome||$('windowIncluded').checked||$('ovenIncluded').checked||$('fridgeIncluded').checked||$('rangehoodCheck').checked||$('tidyIncluded').checked;
   const standardHours=includeHome?(bed*.5+bath*.5+($('kitchenIncluded').checked?kitchen*.5:0)+living*.5):0;

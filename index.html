@@ -584,7 +584,13 @@ body.quote-modal-open{overflow:hidden}
  $('requestQuote').addEventListener('click',()=>{
   const service=document.querySelector('input[name="service"]:checked');
   const serviceName=service&&service.value==='deep'?'Deep house cleaning':service&&service.value==='lease'?'End of lease cleaning':'Standard house cleaning';
-  $('quoteMessage').value=serviceName+' · '+bed+' bedrooms · '+bath+' bathrooms.';
+  const extras=[];
+  if($('windowIncluded').checked)extras.push('Window cleaning ('+$('windowPackage').value+' package)');
+  if($('ovenIncluded').checked)extras.push('Oven cleaning ('+$('ovenService').value+', '+$('ovenSize').value+' oven)');
+  if($('rangehoodCheck').checked)extras.push('Rangehood cleaning');
+  if($('tidyIncluded').checked)extras.push('Kitchen cabinet tidy-up');
+  if($('airVentIncluded').checked)extras.push('Air vent cleaning ('+$('airVentCount').value+' vents)');
+  $('quoteMessage').value=serviceName+' · '+bed+' bedrooms · '+bath+' bathrooms.'+(extras.length?' Additional services: '+extras.join(', ')+'.':'');
   window.goToQuoteRequest();
  });
  const contactForm=$('avContactForm');

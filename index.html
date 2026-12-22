@@ -579,12 +579,12 @@ body.quote-modal-open{overflow:hidden}
  document.querySelectorAll('#commercialArea,#commercialBathrooms,#commercialKitchens,#commercialMeetingRooms,#commercialWorkstations,#commercialNotes,#commercialWindowIncluded,#commercialWindowFrequency,#commercialWindowDetails').forEach(el=>el.addEventListener('input',renderCommercial));
  function renderStandaloneWindow(){const pkg=$('standaloneWindowPackage').value,prop=$('standaloneWindowProperty').value,price=windowPrices[pkg][prop];$('standaloneWindowTotal').textContent=price===null?'Custom quote':'$'+price;$('standaloneWindowDesc').textContent=(pkg==='premium'?'Premium':'Standard')+' window cleaning · '+windowNames[prop];$('standaloneWindowBreakdown').innerHTML='<div class="line"><span>Package</span><b>'+(pkg==='premium'?'Premium':'Standard')+'</b></div><div class="line"><span>Property</span><b>'+windowNames[prop]+'</b></div>';}
  document.querySelectorAll('#standaloneWindowPackage,#standaloneWindowProperty').forEach(el=>el.addEventListener('input',renderStandaloneWindow));
- $('standaloneWindowRequest').addEventListener('click',()=>{$('quoteMessage').value='Standalone window cleaning request. Package: '+$('standaloneWindowPackage').value+'. Property: '+windowNames[$('standaloneWindowProperty').value]+'. Estimate: '+$('standaloneWindowTotal').textContent+'. Please confirm details and availability.';location.hash='contact';});
- $('commercialRequest').addEventListener('click',()=>{$('quoteMessage').value='Commercial / office cleaning request. Rate: $50 per cleaner per hour. Estimated price: '+$('commercialTotal').textContent+'. Floor area: '+($('commercialArea').value||'Not provided')+' m². Bathrooms: '+($('commercialBathrooms').value||'Not provided')+'. Kitchens: '+($('commercialKitchens').value||'Not provided')+'. Meeting rooms: '+($('commercialMeetingRooms').value||'Not provided')+'. Workstations: '+($('commercialWorkstations').value||'Not provided')+'. Other requirements: '+($('commercialNotes').value||'None')+'. Window cleaning: '+($('commercialWindowIncluded').checked?$('commercialWindowFrequency').value+'; '+$('commercialWindowDetails').value:'Not selected')+'. Please confirm pricing and availability.';location.hash='contact';});
+ $('standaloneWindowRequest').addEventListener('click',()=>{$('quoteMessage').value='Standalone window cleaning request. Package: '+$('standaloneWindowPackage').value+'. Property: '+windowNames[$('standaloneWindowProperty').value]+'. Estimate: '+$('standaloneWindowTotal').textContent+'. Please confirm details and availability.';window.goToQuoteRequest();});
+ $('commercialRequest').addEventListener('click',()=>{$('quoteMessage').value='Commercial / office cleaning request. Rate: $50 per cleaner per hour. Estimated price: '+$('commercialTotal').textContent+'. Floor area: '+($('commercialArea').value||'Not provided')+' m². Bathrooms: '+($('commercialBathrooms').value||'Not provided')+'. Kitchens: '+($('commercialKitchens').value||'Not provided')+'. Meeting rooms: '+($('commercialMeetingRooms').value||'Not provided')+'. Workstations: '+($('commercialWorkstations').value||'Not provided')+'. Other requirements: '+($('commercialNotes').value||'None')+'. Window cleaning: '+($('commercialWindowIncluded').checked?$('commercialWindowFrequency').value+'; '+$('commercialWindowDetails').value:'Not selected')+'. Please confirm pricing and availability.';window.goToQuoteRequest();});
  $('requestQuote').addEventListener('click',()=>{
   const chosen=[...$('breakdown').querySelectorAll('.line')].map(x=>x.innerText.replace(/\n/g,' – ')).join('; ');
   $('quoteMessage').value='Cleaning booking request: '+$('estimateDesc').textContent+'. Selected services: '+chosen+'. Estimated price: '+$('total').textContent+'. Property: '+bed+' bedrooms, '+bath+' bathrooms, '+kitchen+' kitchen(s), '+living+' additional living rooms. Air vents: '+($('airVentIncluded').checked?$('airVentCount').value:'Not selected')+'. Please confirm the final quote and availability.';
-  location.hash='contact';
+  window.goToQuoteRequest();
  });
  const contactForm=$('avContactForm');
  contactForm.addEventListener('submit',()=>{
@@ -650,6 +650,13 @@ body.quote-modal-open{overflow:hidden}
    panels.forEach(p=>p.classList.remove('is-open'));
    document.body.classList.remove('quote-modal-open');
  }
+ window.goToQuoteRequest=function(){
+   closePanels();
+   const target=document.getElementById('contact');
+   if(!target)return;
+   history.replaceState(null,'','#contact');
+   requestAnimationFrame(()=>target.scrollIntoView({behavior:'smooth',block:'start'}));
+ };
  document.addEventListener('click',function(e){
    const link=e.target.closest('a[href="#quote"],a[href="#window-quote"],a[href="#office-quote"]');
    if(link){e.preventDefault();openPanel(link.getAttribute('href').slice(1));return;}
